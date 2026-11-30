@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { STAGES, LESSONS } from '../data/curriculum';
+import { PARTS } from '../data/parts';
 import { FourStrokeEngineLab } from '../labs/FourStrokeEngineLab';
 import type { LabId, StageMeta } from '../types';
 
@@ -44,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               动手拨一拨，汽车构造就看懂了
             </h1>
             <p className="text-[15.5px] sm:text-[16px] leading-[1.65] text-muted-foreground max-w-lg">
-              每个机械与电控原理都配了一个能拖、能调、会动的实验台。从四冲程活塞爆炸讲到差速器、麦弗逊悬架与车载 CAN 总线，12 节课一步一步来。
+              每个机械与电控原理都配了一个能拖、能调、会动的实验台。从四冲程、L4/V6/转子与五大变速箱，到底盘悬架和车载 CAN 总线，{LESSONS.length} 节课一步一步来。
             </p>
           </div>
 
@@ -75,15 +76,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* 3-Column Stat Strip */}
           <div className="grid grid-cols-3 gap-4 pt-2 max-w-sm border-t">
             <div>
-              <div className="tabular text-[26px] font-bold text-foreground leading-tight">4</div>
+              <div className="tabular text-[26px] font-bold text-foreground leading-tight">{STAGES.length}</div>
               <div className="text-[12.5px] text-muted-foreground mt-0.5">个阶段</div>
             </div>
             <div>
-              <div className="tabular text-[26px] font-bold text-foreground leading-tight">12</div>
+              <div className="tabular text-[26px] font-bold text-foreground leading-tight">{LESSONS.length}</div>
               <div className="text-[12.5px] text-muted-foreground mt-0.5">节互动课</div>
             </div>
             <div>
-              <div className="tabular text-[26px] font-bold text-foreground leading-tight">12</div>
+              <div className="tabular text-[26px] font-bold text-foreground leading-tight">{LESSONS.length}</div>
               <div className="text-[12.5px] text-muted-foreground mt-0.5">个实时实验台</div>
             </div>
           </div>
@@ -113,7 +114,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="text-[14px] text-muted-foreground">{stage.goal}</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div
+                className={`grid grid-cols-1 gap-4 ${
+                  stageLessons.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+                }`}
+              >
                 {stageLessons.map((lesson) => {
                   const done = completedLessons.includes(lesson.slug);
                   return (
@@ -216,7 +221,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span>核心结构速查</span>
             </div>
             <p className="text-[13px] text-muted-foreground leading-5">
-              16 个关键汽车部件简图、中英文对照、作用原理与典型工作规格。
+              {PARTS.length} 个关键汽车部件简图、中英文对照、作用原理与典型工作规格。
             </p>
           </button>
 

@@ -44,6 +44,28 @@ const PartThumbnail: React.FC<{ id: string }> = ({ id }) => {
           <rect x="40" y="14" width="10" height="20" rx="3" fill="var(--cat-red)" />
         </svg>
       );
+    case 'double-wishbone-arms':
+    case 'air-spring-cdc':
+    case 'ladder-frame':
+      return (
+        <svg viewBox="0 0 64 48" className="w-16 h-12 shrink-0">
+          <line x1="12" y1="14" x2="52" y2="14" stroke="var(--cat-teal)" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="12" y1="34" x2="52" y2="34" stroke="var(--cat-blue)" strokeWidth="3" strokeLinecap="round" />
+          <line x1="18" y1="14" x2="18" y2="34" stroke="var(--foreground)" strokeWidth="2" />
+          <line x1="46" y1="14" x2="46" y2="34" stroke="var(--foreground)" strokeWidth="2" />
+        </svg>
+      );
+    case 'cvt-pulley-belt':
+    case 'torque-converter':
+    case 'wet-dct-pack':
+      return (
+        <svg viewBox="0 0 64 48" className="w-16 h-12 shrink-0">
+          <line x1="20" y1="15" x2="44" y2="11" stroke="var(--cat-teal)" strokeWidth="2.5" />
+          <line x1="20" y1="33" x2="44" y2="37" stroke="var(--cat-teal)" strokeWidth="2.5" />
+          <circle cx="20" cy="24" r="9" fill="var(--card)" stroke="var(--cat-orange)" strokeWidth="2.2" />
+          <circle cx="44" cy="24" r="13" fill="var(--card)" stroke="var(--cat-blue)" strokeWidth="2.2" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 64 48" className="w-16 h-12 shrink-0">
@@ -78,7 +100,7 @@ export const PartsPage: React.FC<{ navigate: (path: string) => void }> = ({ navi
         value={filter}
         onChange={setFilter}
         options={[
-          { value: '全部', label: '全部 (16)' },
+          { value: '全部', label: `全部 (${PARTS.length})` },
           { value: '动力', label: '动力总成' },
           { value: '传动', label: '传动系统' },
           { value: '底盘', label: '底盘操控' },

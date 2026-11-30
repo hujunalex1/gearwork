@@ -321,6 +321,163 @@ export const ExplainerVisuals: React.FC<ExplainerVisualsProps> = ({
       );
     }
 
+    case 'engine-architectures': {
+      const p1 = Math.sin(progress * Math.PI * 8) * 16;
+      const rotorDeg = progress * 360;
+      const cards = [
+        { x: 56, title: '直列 L4 / L6', sub: '省钱紧凑 / L6全平衡', active: cueIndex === 0 },
+        { x: 196, title: 'V 型 V6 / V8', sub: '两排短粗 / 塞进大排量', active: cueIndex === 1 },
+        { x: 336, title: '水平对置 H4', sub: '左右对拳 / 极低重心', active: cueIndex === 2 },
+        { x: 476, title: '转子发动机', sub: '纯旋转无活塞 / 极小高转', active: cueIndex === 3 },
+      ];
+      return (
+        <svg viewBox="0 0 640 360" className="w-full h-full">
+          <text x="320" y="48" textAnchor="middle" fill="var(--foreground)" fontSize="15.5" fontWeight="700">
+            气缸怎么摆，直接决定发动机长短、重心与抖不抖
+          </text>
+          {cards.map((c, idx) => (
+            <g key={c.title} transform={`translate(${c.x}, 78)`}>
+              <rect
+                x="0"
+                y="0"
+                width="116"
+                height="210"
+                rx="10"
+                fill="var(--card)"
+                stroke={c.active ? 'var(--cat-orange)' : 'var(--border)'}
+                strokeWidth={c.active ? 2.8 : 1.5}
+              />
+              {idx === 0 && (
+                <g transform="translate(58, 76)">
+                  {[-26, -9, 9, 26].map((ox, i) => (
+                    <rect key={i} x={ox - 6} y={-22 + (i === 0 || i === 3 ? p1 : -p1) * 0.5} width="12" height="18" rx="2" fill="var(--cat-blue)" opacity="0.85" />
+                  ))}
+                  <line x1="-36" y1="24" x2="36" y2="24" stroke="var(--foreground)" strokeWidth="3.5" />
+                </g>
+              )}
+              {idx === 1 && (
+                <g transform="translate(58, 92)">
+                  <rect x="-28" y={-46 + p1 * 0.4} width="16" height="24" rx="3" transform="rotate(-30 -20 -34)" fill="var(--cat-blue)" opacity="0.85" />
+                  <rect x="12" y={-46 - p1 * 0.4} width="16" height="24" rx="3" transform="rotate(30 20 -34)" fill="var(--cat-orange)" opacity="0.85" />
+                  <circle cx="0" cy="8" r="10" fill="var(--foreground)" opacity="0.8" />
+                </g>
+              )}
+              {idx === 2 && (
+                <g transform="translate(58, 86)">
+                  <rect x={-42 - p1 * 0.45} y="-12" width="18" height="24" rx="3" fill="var(--cat-blue)" opacity="0.85" />
+                  <rect x={24 + p1 * 0.45} y="-12" width="18" height="24" rx="3" fill="var(--cat-orange)" opacity="0.85" />
+                  <circle cx="0" cy="0" r="8" fill="var(--foreground)" />
+                </g>
+              )}
+              {idx === 3 && (
+                <g transform="translate(58, 86)">
+                  <ellipse cx="0" cy="0" rx="36" ry="28" fill="none" stroke="var(--foreground)" strokeWidth="2" />
+                  <g transform={`rotate(${rotorDeg})`}>
+                    <path d="M 0,-22 Q 19,-4 20,12 Q 0,20 -20,12 Q -19,-4 0,-22 Z" fill="var(--cat-teal)" opacity="0.7" stroke="var(--foreground)" strokeWidth="1.5" />
+                  </g>
+                </g>
+              )}
+              <text x="58" y="160" textAnchor="middle" fill="var(--foreground)" fontSize="13" fontWeight="700">{c.title}</text>
+              <text x="58" y="182" textAnchor="middle" fill="var(--muted-foreground)" fontSize="10.5">{c.sub}</text>
+            </g>
+          ))}
+        </svg>
+      );
+    }
+
+    case 'transmission-types': {
+      const beltR1 = 18 + Math.sin(progress * Math.PI * 2) * 8;
+      const beltR2 = 36 - Math.sin(progress * Math.PI * 2) * 8;
+      const activeK1 = Math.floor(progress * 6) % 2 === 0;
+      const cols = [
+        { x: 46, title: 'AT 液力自动', sub: '油液变矩 + 行星排', active: cueIndex === 0 },
+        { x: 238, title: 'CVT 钢带无级', sub: '锥轮变径零顿挫', active: cueIndex === 1 },
+        { x: 430, title: 'DCT 双离合 / 混动', sub: '双轴预挂 / 电机调速', active: cueIndex >= 2 },
+      ];
+      return (
+        <svg viewBox="0 0 640 360" className="w-full h-full">
+          <text x="320" y="48" textAnchor="middle" fill="var(--foreground)" fontSize="15.5" fontWeight="700">
+            五大变速箱核心差别：怎么把发动机转速柔顺又高效地接给车轮
+          </text>
+          {cols.map((c, idx) => (
+            <g key={c.title} transform={`translate(${c.x}, 78)`}>
+              <rect
+                x="0"
+                y="0"
+                width="164"
+                height="214"
+                rx="10"
+                fill="var(--card)"
+                stroke={c.active ? 'var(--cat-blue)' : 'var(--border)'}
+                strokeWidth={c.active ? 2.8 : 1.5}
+              />
+              {idx === 0 && (
+                <g transform="translate(82, 86)">
+                  <rect x="-56" y="-34" width="52" height="68" rx="14" fill="var(--cat-amber)" opacity="0.22" stroke="var(--cat-amber)" strokeWidth="2" />
+                  <circle cx="32" cy="0" r="28" fill="none" stroke="var(--cat-purple)" strokeWidth="3" strokeDasharray="6 4" />
+                  <circle cx="32" cy="0" r="10" fill="var(--cat-orange)" />
+                  <line x1="-4" y1="0" x2="22" y2="0" stroke="var(--foreground)" strokeWidth="3.5" />
+                </g>
+              )}
+              {idx === 1 && (
+                <g transform="translate(82, 86)">
+                  <line x1="-38" y1={-beltR1} x2="38" y2={-beltR2} stroke="var(--cat-teal)" strokeWidth="4" strokeDasharray="7 5" strokeDashoffset={flowOffset} />
+                  <line x1="-38" y1={beltR1} x2="38" y2={beltR2} stroke="var(--cat-teal)" strokeWidth="4" strokeDasharray="7 5" strokeDashoffset={-flowOffset} />
+                  <circle cx="-38" cy="0" r={beltR1} fill="var(--card)" stroke="var(--cat-orange)" strokeWidth="3" />
+                  <circle cx="38" cy="0" r={beltR2} fill="var(--card)" stroke="var(--cat-blue)" strokeWidth="3" />
+                </g>
+              )}
+              {idx === 2 && (
+                <g transform="translate(82, 86)">
+                  <line x1="-52" y1="-22" x2="52" y2="-22" stroke={activeK1 ? 'var(--cat-orange)' : 'var(--border)'} strokeWidth={activeK1 ? 5 : 2} strokeDasharray="8 5" strokeDashoffset={flowOffset} />
+                  <line x1="-52" y1="22" x2="52" y2="22" stroke={!activeK1 ? 'var(--cat-blue)' : 'var(--border)'} strokeWidth={!activeK1 ? 5 : 2} strokeDasharray="8 5" strokeDashoffset={flowOffset} />
+                  <rect x="-46" y="-34" width="24" height="24" rx="4" fill={activeK1 ? 'var(--cat-orange)' : 'var(--muted)'} />
+                  <rect x="-46" y="10" width="24" height="24" rx="4" fill={!activeK1 ? 'var(--cat-blue)' : 'var(--muted)'} />
+                  <text x="-34" y="-18" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="700">K1</text>
+                  <text x="-34" y="26" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="700">K2</text>
+                </g>
+              )}
+              <text x="82" y="164" textAnchor="middle" fill="var(--foreground)" fontSize="13.5" fontWeight="700">{c.title}</text>
+              <text x="82" y="186" textAnchor="middle" fill="var(--muted-foreground)" fontSize="11">{c.sub}</text>
+            </g>
+          ))}
+        </svg>
+      );
+    }
+
+    case 'chassis-structures': {
+      const bump = Math.sin(progress * Math.PI * 4) * 16;
+      return (
+        <svg viewBox="0 0 640 360" className="w-full h-full">
+          <text x="320" y="46" textAnchor="middle" fill="var(--foreground)" fontSize="15.5" fontWeight="700">
+            车架定筋骨（承载式 vs 大梁），悬架定贴地与舒适度
+          </text>
+          {/* Left: Torsion Beam (coupled) */}
+          <g transform="translate(56, 82)">
+            <rect x="0" y="0" width="248" height="214" rx="10" fill="var(--card)" stroke={cueIndex <= 1 ? 'var(--cat-amber)' : 'var(--border)'} strokeWidth={cueIndex <= 1 ? 2.5 : 1.5} />
+            <text x="124" y="28" textAnchor="middle" fill="var(--foreground)" fontSize="13" fontWeight="700">非独立扭力梁（左右牵连）</text>
+            <line x1="60" y1={134 - Math.max(0, bump)} x2="188" y2={134 - Math.max(0, bump) * 0.45} stroke="var(--cat-red)" strokeWidth="6" strokeLinecap="round" />
+            <rect x="46" y={108 - Math.max(0, bump)} width="24" height="52" rx="6" fill="var(--foreground)" />
+            <rect x="178" y={108 - Math.max(0, bump) * 0.45} width="24" height="52" rx="6" fill="var(--foreground)" />
+            <text x="124" y="190" textAnchor="middle" fill="var(--muted-foreground)" fontSize="11.5">省空间低成本 · 单侧压坑会扯偏对侧轮</text>
+          </g>
+          {/* Right: Double Wishbone / Multilink (independent) */}
+          <g transform="translate(336, 82)">
+            <rect x="0" y="0" width="248" height="214" rx="10" fill="var(--card)" stroke={cueIndex >= 2 ? 'var(--cat-green)' : 'var(--border)'} strokeWidth={cueIndex >= 2 ? 2.5 : 1.5} />
+            <text x="124" y="28" textAnchor="middle" fill="var(--foreground)" fontSize="13" fontWeight="700">双叉臂 / 多连杆（独立精准贴地）</text>
+            <rect x="86" y="76" width="76" height="44" rx="6" fill="var(--sunken)" stroke="var(--cat-blue)" strokeWidth="2" />
+            <line x1="90" y1="88" x2="62" y2={116 - Math.max(0, bump)} stroke="var(--cat-teal)" strokeWidth="3.5" />
+            <line x1="86" y1="112" x2="60" y2={144 - Math.max(0, bump)} stroke="var(--cat-blue)" strokeWidth="4" />
+            <line x1="158" y1="88" x2="186" y2="116" stroke="var(--cat-teal)" strokeWidth="3.5" />
+            <line x1="162" y1="112" x2="188" y2="144" stroke="var(--cat-blue)" strokeWidth="4" />
+            <rect x="46" y={104 - Math.max(0, bump)} width="24" height="52" rx="6" fill="var(--foreground)" />
+            <rect x="178" y="104" width="24" height="52" rx="6" fill="var(--foreground)" />
+            <text x="124" y="190" textAnchor="middle" fill="var(--muted-foreground)" fontSize="11.5">上下叉臂锁死外倾角 · 过弯与压坑互不干扰</text>
+          </g>
+        </svg>
+      );
+    }
+
     case 'can-bus-ecu': {
       const tx = 140 + ((progress * 520) % 360);
       return (
